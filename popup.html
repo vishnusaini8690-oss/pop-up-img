@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Pop-up Gallery</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 900px;
+
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            box-shadow: 0px 0px 1px gray;
+            justify-content: space-around;
+            padding: 10px;
+            gap: 20px;
+
+        }
+
+        .card {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+        }
+
+        .openBox {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            /* background-color: red; */
+            box-shadow: 2px 2px 2px 2px red;
+            background-color: white;
+            transform: scale(0);
+            padding: 10px;
+            transition: 1s;
+        }
+
+        #closeBtn {
+            padding: 10px;
+            background-color: yellow;
+            border-radius: 20px;
+            position: absolute;
+            right: 10px;
+            top: 20px;
+        }
+
+        .openBox img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .open {
+            transform: scale(1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img class="card" src="https://picsum.photos/200/200?random=1">
+        <img class="card" src="https://picsum.photos/200/300?random=2">
+        <img class="card" src="https://picsum.photos/200/200?random=3">
+        <img class="card" src="https://picsum.photos/200/200?random=4">
+        <img class="card" src="https://picsum.photos/200/200?random=5">
+        <img class="card" src="https://picsum.photos/200/200?random=6">
+        <img class="card" src="https://picsum.photos/200/200?random=7">
+        <img class="card" src="https://picsum.photos/200/200?random=8">
+        <div class="openBox">
+            <img src="https://picsum.photos/200/200?random=8">
+            <button id="closeBtn">X</button>
+        </div>
+    </div>
+
+
+
+
+    <script>
+        var cards = document.querySelectorAll(".card");
+        var openBox = document.querySelector(".openBox");
+        var image = document.querySelector(".openBox img");
+        var closeBtn = document.querySelector("#closeBtn")
+
+
+
+        for (let card of cards) {
+            card.addEventListener(
+                "click",
+                function (e) {
+                    openBox.classList.add('open')
+                    image.src = e.target.src;
+                }
+            )
+        }
+
+        closeBtn.addEventListener("click", function (e) {
+            openBox.classList.remove('open')
+
+        })
+
+
+
+
+    </script>
+
+</body>
+
+</html>

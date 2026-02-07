@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 800px;
+            height: 400px;
+
+            margin: 50px auto;
+            display: flex;
+        }
+
+        .otherImage {
+            border: 2px solid red;
+            width: 20%;
+            height: 400px;
+            box-shadow: 0px 1px 1px gray;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: scroll;
+        }
+
+        .otherImage img {
+            width: 100%;
+            height: 20%;
+        }
+
+        .mainImage {
+            width: 70%;
+            height: 400px;
+            box-shadow: 0px 1px 1px gray;
+        }
+
+        .mainImage img {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="otherImage">
+            <img src="https://picsum.photos/200/200?random=1">
+            <img src="https://picsum.photos/200/300?random=2">
+            <img src="https://picsum.photos/200/200?random=3">
+            <img src="https://picsum.photos/200/200?random=4">
+            <img src="https://picsum.photos/200/200?random=5">
+        </div>
+        <div class="mainImage">
+            <img src="https://picsum.photos/200/200?random=1">
+        </div>
+
+    </div>
+
+
+    <script>
+        var mainImage = document.querySelector(".mainImage img");
+        var otherImages = document.querySelectorAll(".otherImage img");
+        for (let image of otherImages) {
+            image.addEventListener(
+                "click",
+                function (e) {
+                    mainImage.src = e.target.src
+                }
+
+            )
+        }
+
+
+    </script>
+
+</body>
+
+</html>
